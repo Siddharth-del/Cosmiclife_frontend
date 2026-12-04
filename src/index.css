@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-paper font-sans text-base text-ink antialiased;
+    font-feature-settings: 'ss01' 0;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #f1dfd0;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-copper;
+  }
+  button,
+  [role='button'],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    @apply max-w-full;
+  }
+  /* Numbers line up everywhere prices, quantities and totals appear. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+  }
+  .input {
+    @apply h-10 w-full rounded-md border border-edge bg-paper px-3 text-base text-ink placeholder:text-ink-mute;
+    @apply transition-colors duration-150 ease-cosmic hover:border-ink-soft focus:border-ink focus:outline-none;
+    @apply focus-visible:ring-2 focus-visible:ring-copper/25;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-negative;
+  }
+  textarea.input {
+    @apply h-auto min-h-[96px] py-2.5;
+  }
+  select.input {
+    @apply cursor-pointer appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f665a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .link {
+    @apply underline decoration-ink/30 underline-offset-4 transition-colors duration-150 ease-cosmic hover:decoration-ink;
+  }
+  .h-display {
+    @apply font-serif font-normal tracking-[-0.02em] text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
