@@ -24,8 +24,8 @@ const config: Config = {
         ink: { DEFAULT: "#282C3F", muted: "#535766", faint: "#666977" },
       },
       fontFamily: {
-        display: ["var(--font-sans)", "Jost", "Helvetica Neue", "Arial", "sans-serif"],
-        sans: ["var(--font-sans)", "Jost", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["var(--font-display)", "Cormorant Garamond", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "DM Sans", "Arial", "sans-serif"],
         arabic: ["var(--font-arabic)", "Amiri", "serif"],
       },
       fontSize: {
