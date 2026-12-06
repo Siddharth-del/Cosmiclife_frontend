@@ -3,12 +3,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CategoryCard } from "./CategoryCard";
 import type { Category } from "@/types";
 
+/** Every category card shares one aspect ratio and one responsive grid track. */
 export function ShopByCategory({ categories }: { categories: Category[] }) {
-  const rest = Math.max(0, categories.length - 2);
-  const restSpan = ({ 1: "lg:col-span-12", 2: "lg:col-span-6", 3: "lg:col-span-4" } as Record<number, string>)[rest] ?? "lg:col-span-3";
-  const spans = categories.length === 1 ? ["lg:col-span-12 lg:h-[36rem]"] : ["lg:col-span-7 lg:h-[36rem]", "lg:col-span-5 lg:h-[36rem]", ...Array.from({ length: rest }, () => `${restSpan} lg:h-[27rem]`)];
+  if (!categories.length) return null;
+
   return (
-    <section aria-labelledby="categories-title" className="bg-sand py-section">
+    <section aria-labelledby="categories-title" className="bg-white py-section">
       <div className="container-site">
         <Reveal>
           <SectionHeading
@@ -17,10 +17,10 @@ export function ShopByCategory({ categories }: { categories: Category[] }) {
             intro="Discover products across the collections, with every category sourced from the live catalogue."
           />
         </Reveal>
-        <div className="no-scrollbar snap-x-mandatory -mx-gutter mt-8 flex scroll-px-gutter gap-3 overflow-x-auto px-gutter lg:mx-0 lg:grid lg:grid-cols-12 lg:gap-3 lg:overflow-visible lg:px-0">
-          {categories.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 4) * 0.05} className={`w-[78vw] shrink-0 snap-start xs:w-[62vw] sm:w-[44vw] lg:w-auto ${spans[i] ?? "lg:col-span-4"}`}>
-              <CategoryCard category={c} className="aspect-[4/5] h-full lg:aspect-auto" sizes={i < 2 ? "(min-width: 1024px) 58vw, 80vw" : `(min-width: 1024px) ${rest <= 2 ? 50 : rest === 3 ? 33 : 25}vw, 80vw`} />
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 xl:grid-cols-6">
+          {categories.map((category, index) => (
+            <Reveal key={category.slug} delay={(index % 6) * 0.035}>
+              <CategoryCard category={category} sizes="(min-width: 1280px) 16vw, (min-width: 768px) 30vw, 46vw" />
             </Reveal>
           ))}
         </div>
