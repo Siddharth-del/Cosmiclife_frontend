@@ -15,60 +15,68 @@ export function SearchOverlay() {
   const [q, setQ] = useState("");
   const products = useCatalog();
   const results = useMemo(() => searchProducts(products, q), [products, q]);
-  const suggestions = useMemo(() => searchSuggestions(products), [products]);
+  const suggestions = useMemo(() => searchSuggestions(products), [products, q]);
 
   return (
-    <Sheet open={open} onClose={close} side="top" label="Search" className="bg-ivory">
-      <div className="container-site flex items-center gap-4 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
-        <Search className="h-5 w-5 shrink-0 text-ink-faint" strokeWidth={1.2} />
+    <Sheet open={open} onClose={close} side="top" label="Search" className="bg-white">
+      <div className="container-site flex items-center gap-3 border-b border-hair py-4 sm:gap-4 sm:py-5">
+        <Search className="h-5 w-5 shrink-0 text-ink-muted" strokeWidth={1.7} />
         <input
           data-autofocus
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search products"
-          aria-label="Search the collection"
-          className="h-14 flex-1 bg-transparent font-display text-[1.6rem] uppercase tracking-[0.04em] outline-none placeholder:text-ink-faint/70 md:text-[2.2rem]"
+          placeholder="Search products and categories"
+          aria-label="Search products and categories"
+          className="h-11 min-w-0 flex-1 bg-transparent font-sans text-base outline-none placeholder:text-ink-faint/70 sm:text-lg"
         />
-        <button type="button" onClick={close} aria-label="Close search" className="flex h-11 w-11 items-center justify-center">
-          <X className="h-5 w-5" strokeWidth={1.3} />
+        {q && (
+          <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="flex h-10 w-10 items-center justify-center text-ink-muted hover:text-ink">
+            <X className="h-4 w-4" />
+          </button>
+        )}
+        <button type="button" onClick={close} aria-label="Close search" className="flex h-10 w-10 items-center justify-center text-ink-muted hover:text-ink">
+          <X className="h-5 w-5" strokeWidth={1.6} />
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto overscroll-contain border-t border-hair pb-10 pt-6">
+      <div className="max-h-[min(70vh,42rem)] flex-1 overflow-y-auto overscroll-contain pb-10 pt-6">
         <div className="container-site">
           {!q && suggestions.length > 0 && (
             <div>
-              <p className="label mb-4 text-ink-muted">Try searching for</p>
+              <p className="mb-3 font-sans text-xs font-semibold text-ink-muted">Popular searches</p>
               <div className="flex flex-wrap gap-2">
                 {suggestions.map((s) => (
-                  <button key={s} type="button" onClick={() => setQ(s)} className="min-h-11 rounded-full border border-hair-strong px-4 py-2 text-[0.8rem] transition-colors hover:border-espresso hover:bg-espresso hover:text-ivory">
+                  <button key={s} type="button" onClick={() => setQ(s)} className="min-h-10 border border-[#E2E3E7] bg-[#F5F5F6] px-3.5 py-2 font-sans text-sm text-ink transition-colors hover:border-espresso hover:bg-white">
                     {s}
                   </button>
                 ))}
               </div>
             </div>
           )}
-          {q && results.length === 0 && <EmptyState title="No matches" body={`Nothing found for “${q}”. Try a product name or a category.`} />}
+          {q && results.length === 0 && <EmptyState title="No matches found" body={`Nothing found for “${q}”. Try a product name or a category.`} />}
           {results.length > 0 && (
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {results.slice(0, 9).map((p) => (
-                <li key={p.id}>
-                  <Link href={`/products/${p.slug}`} onClick={close} className="group flex items-center gap-4">
-                    <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-sand">
-                      <ProductPhoto src={p.images[0]?.src} alt={p.name} sizes="80px" compact className="transition-transform duration-700 group-hover:scale-105" />
-                    </div>
-                    <div>
-                      <p className="font-display text-[1.25rem] uppercase leading-tight">{p.name}</p>
-                      <p className="mt-1 text-[0.78rem] text-ink-muted">{p.family}</p>
-                      <p className="mt-1.5 text-[0.85rem] tabular">
-                        {p.variants.length > 1 && <span className="text-ink-faint">From </span>}
-                        {formatPrice(Math.min(...p.variants.map((v) => v.price)))}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-1">
+              <p className="mb-4 font-sans text-xs font-semibold text-ink-muted" aria-live="polite">{results.length} matching {results.length === 1 ? "product" : "products"}</p>
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                {results.slice(0, 9).map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/products/${p.slug}`} onClick={close} className="group flex items-center gap-3">
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-sand sm:h-24 sm:w-20">
+                        <ProductPhoto src={p.images[0]?.src} alt={p.name} sizes="80px" compact className="transition-transform duration-300 group-hover:scale-[1.03]" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="line-clamp-2 font-sans text-sm font-semibold leading-snug text-ink group-hover:text-gold-deep">{p.name}</p>
+                        <p className="mt-1 truncate text-xs text-ink-muted">{p.categoryName || p.productTypeName || p.family}</p>
+                        <p className="mt-1.5 text-sm font-semibold text-ink tabular">
+                          {p.variants.length > 1 && <span className="mr-1 text-xs font-normal text-ink-faint">From</span>}
+                          {formatPrice(Math.min(...p.variants.map((v) => v.price)))}
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </div>
