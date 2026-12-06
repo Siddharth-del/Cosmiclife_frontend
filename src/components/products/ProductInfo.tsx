@@ -74,12 +74,12 @@ export function ProductInfo({ product, tone = "dark" }: { product: Product; tone
   return (
     <div className={cn(light ? "text-ivory" : "text-ink")}>
       <ProductBadges badges={product.badges} />
-      <p className={cn("eyebrow mt-3 md:mt-5", light ? "text-gold-soft" : "text-gold-deep")}>
+      <p className={cn("eyebrow mt-3 md:mt-5", light ? "text-gold-soft" : "text-ink-muted")}>
         {kind}
         {product.family && <> · {product.family}</>}
       </p>
-      <h1 className="mt-2 font-display text-[clamp(1.7rem,6vw,4.4rem)] font-light uppercase leading-[1] tracking-[0.02em] md:mt-3">{product.name}</h1>
-      {product.tagline && <p className={cn("mt-3 hidden font-display text-[1.35rem] italic md:block", light ? "text-ivory/75" : "text-ink-muted")}>{product.tagline}</p>}
+      <h1 className="mt-2 max-w-[18ch] font-display text-[clamp(2rem,4.2vw,3.75rem)] font-medium leading-[0.98] tracking-tight md:mt-3">{product.name}</h1>
+      {product.tagline && <p className={cn("mt-3 hidden font-sans text-base leading-relaxed md:block", light ? "text-ivory/75" : "text-ink-muted")}>{product.tagline}</p>}
       {product.rating !== undefined && product.reviewCount !== undefined && (
         <a href="#reviews" className={cn("mt-4 inline-flex items-center gap-2 text-[0.78rem]", light ? "text-ivory/60" : "text-ink-faint")}>
           <Stars value={product.rating} size={12} />
@@ -185,7 +185,7 @@ export function ProductInfo({ product, tone = "dark" }: { product: Product; tone
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ duration: 0.5, ease: EASE }}
+            transition={{ duration: 0.22, ease: EASE }}
             className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-hair bg-ivory/95 px-gutter pt-3 text-ink backdrop-blur-xl safe-bottom lg:hidden"
           >
             <div className="min-w-0 flex-1">

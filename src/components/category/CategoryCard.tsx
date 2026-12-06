@@ -5,21 +5,25 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Category } from "@/types";
 
-export function CategoryCard({ category, className, sizes = "(min-width: 1024px) 33vw, 80vw" }: { category: Category; className?: string; sizes?: string }) {
+/** Equal-size category tiles, following the compact image-and-caption cards in the supplied Myntra reference. */
+export function CategoryCard({ category, className, sizes = "(min-width: 1280px) 16vw, (min-width: 768px) 30vw, 46vw" }: { category: Category; className?: string; sizes?: string }) {
   return (
-    <Link href={category.href} className={cn("group/cat relative block overflow-hidden bg-espresso text-ivory", className)}>
-      {category.image ? (
-        <Image src={category.image.src} alt={category.image.alt} fill sizes={sizes} className="object-cover transition-transform duration-[1.8s] ease-luxe group-hover/cat:scale-[1.05]" />
-      ) : (
-        <Backdrop glow="center" />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-espresso-deep/80 via-espresso-deep/15 to-transparent transition-opacity duration-700 group-hover/cat:opacity-95" />
-      <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-        <h3 className="font-display text-[2rem] font-light uppercase leading-none tracking-[0.03em] md:text-[2.3rem]">{category.title}</h3>
-        <p className="mt-2 max-w-[18rem] text-[0.82rem] leading-snug text-ivory/75">{category.description}</p>
-        <span className="mt-4 inline-flex items-center gap-2.5 text-[0.64rem] font-medium uppercase tracking-[0.24em] text-ivory/90 transition-colors duration-500 group-hover/cat:text-gold-soft">
-          Explore
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 ease-luxe group-hover/cat:translate-x-1.5" strokeWidth={1.3} />
+    <Link
+      href={category.href}
+      aria-label={`Shop ${category.title}`}
+      className={cn("group/cat relative flex aspect-[2/3] w-full flex-col overflow-hidden bg-gradient-to-br from-[#7022D5] via-[#C21DBE] to-[#FF3F9B] p-[3px] shadow-sm transition-shadow duration-300 hover:shadow-lg", className)}
+    >
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-sand">
+        {category.image ? (
+          <Image src={category.image.src} alt={category.image.alt} fill sizes={sizes} className="object-cover transition-transform duration-500 ease-out group-hover/cat:scale-[1.04]" />
+        ) : (
+          <Backdrop tone="light" glow="center" />
+        )}
+      </div>
+      <div className="flex min-h-[4.5rem] flex-col justify-center bg-gradient-to-r from-[#711BCB] via-[#B51CC5] to-[#F02B9D] px-2 py-2 text-center text-white sm:min-h-[5rem] sm:px-3">
+        <h3 className="line-clamp-2 font-sans text-sm font-bold leading-tight sm:text-base">{category.title}</h3>
+        <span className="mt-1 inline-flex items-center justify-center gap-1 text-[0.7rem] font-semibold sm:text-xs">
+          Shop now <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cat:translate-x-1" strokeWidth={1.8} />
         </span>
       </div>
     </Link>

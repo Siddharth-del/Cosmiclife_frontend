@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Helvetica Neue";
-  --font-sans: "Helvetica Neue";
+  --font-display: "Cormorant Garamond";
+  --font-sans: "DM Sans";
   --font-arabic: "Amiri";
   --nav-h: 4.5rem;
   --announce-h: 2.25rem;
