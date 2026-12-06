@@ -21,12 +21,12 @@ export function HomeDiscovery({ categories, products }: { categories: Category[]
           <div className="container-site">
             <Reveal>
               <SectionHeading
-                eyebrow="Fresh from Cosmic Life"
-                title={<span id="new-arrivals-title">Just arrived</span>}
-                intro="Discover the latest additions to the collection."
+                eyebrow="Just added"
+                title={<span id="new-arrivals-title">New arrivals</span>}
+                intro="The latest additions across the Cosmic Life collection."
                 action={
-                  <Link href="/collections/new-arrivals" className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-gold-deep">
-                    Explore all <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  <Link href="/collections/new-arrivals" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-gold-deep">
+                    View all <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                   </Link>
                 }
               />
