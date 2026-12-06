@@ -11,11 +11,15 @@ export function ShopByCategory({ categories }: { categories: Category[] }) {
     <section aria-labelledby="categories-title" className="bg-sand py-section">
       <div className="container-site">
         <Reveal>
-          <SectionHeading eyebrow="Shop by category" title={<span id="categories-title">Find it by feeling</span>} intro="From the depth of oud to the ease of a daily spray. Begin where your mood takes you." />
+          <SectionHeading
+            eyebrow="Explore"
+            title={<span id="categories-title">Shop by category</span>}
+            intro="Discover products across the collections, with every category sourced from the live catalogue."
+          />
         </Reveal>
-        <div className="no-scrollbar snap-x-mandatory -mx-gutter mt-12 flex scroll-px-gutter gap-3 overflow-x-auto px-gutter lg:mx-0 lg:grid lg:grid-cols-12 lg:gap-3 lg:overflow-visible lg:px-0">
+        <div className="no-scrollbar snap-x-mandatory -mx-gutter mt-8 flex scroll-px-gutter gap-3 overflow-x-auto px-gutter lg:mx-0 lg:grid lg:grid-cols-12 lg:gap-3 lg:overflow-visible lg:px-0">
           {categories.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 4) * 0.08} className={`w-[78vw] shrink-0 snap-start xs:w-[62vw] sm:w-[44vw] lg:w-auto ${spans[i] ?? "lg:col-span-4"}`}>
+            <Reveal key={c.slug} delay={(i % 4) * 0.05} className={`w-[78vw] shrink-0 snap-start xs:w-[62vw] sm:w-[44vw] lg:w-auto ${spans[i] ?? "lg:col-span-4"}`}>
               <CategoryCard category={c} className="aspect-[4/5] h-full lg:aspect-auto" sizes={i < 2 ? "(min-width: 1024px) 58vw, 80vw" : `(min-width: 1024px) ${rest <= 2 ? 50 : rest === 3 ? 33 : 25}vw, 80vw`} />
             </Reveal>
           ))}

@@ -2,12 +2,10 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { HeroCarousel } from "@/components/hero/HeroCarousel";
 import { CategoryShelves } from "@/components/category/CategoryShelves";
 import { HomeDiscovery } from "@/components/home/HomeDiscovery";
-import { GiftingBanner } from "@/components/gifting/GiftingBanner";
-import { FragranceDiscovery } from "@/components/discovery/FragranceDiscovery";
 import { Testimonials } from "@/components/testimonials/Testimonials";
 import { WhyChooseUs } from "@/components/brand/WhyChooseUs";
 import { CatalogEmpty, CatalogUnavailable } from "@/components/layout/CatalogUnavailable";
-import { getBanners, getCategories, getProducts, getTestimonials, isFragrance, soldOutLast } from "@/lib/catalog";
+import { getBanners, getCategories, getProducts, getTestimonials } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { bannerSlides } from "@/lib/api/banners";
 import { useLoaderData } from "react-router";
@@ -27,10 +25,6 @@ export default function HomePage() {
   const { products, categories, banners, testimonials, catalogError } = useLoaderData<typeof loader>();
   usePageMeta();
   const heroSlides = bannerSlides(banners.HERO);
-  const fragrances = products.filter(isFragrance);
-  const newest = soldOutLast([...products].sort((a, b) => b.productId - a.productId));
-  const scentFamilyCount = new Set(fragrances.flatMap((p) => p.families)).size;
-  const onlyFragrance = products.length > 0 && fragrances.length === products.length;
 
   return (
     <>
@@ -58,12 +52,10 @@ export default function HomePage() {
         <>
           <HomeDiscovery categories={categories} products={products} />
           <CategoryShelves categories={categories} products={products} />
-          <GiftingBanner sets={newest} />
-          {scentFamilyCount >= 2 && <FragranceDiscovery products={fragrances} />}
         </>
       )}
       <Testimonials items={testimonials} products={products} />
-      <WhyChooseUs fragrance={onlyFragrance} />
+      <WhyChooseUs />
     </>
   );
 }

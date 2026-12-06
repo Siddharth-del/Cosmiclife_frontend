@@ -4,10 +4,12 @@ This refresh builds on the existing React + Vite + Tailwind implementation and k
 
 ## Storefront changes
 
-- The homepage now adds a backend-driven category discovery section and a horizontally scrollable **Just arrived** shelf. Both are built from the live category/product catalogue; no sample products or category labels are introduced.
-- Desktop mega menus and the mobile menu now include product-type links scoped to their parent category. The links use the existing collection `?type=` filter and the product types returned by the existing public product-type API.
-- The About page now discovers its category cards from the active backend categories rather than linking to a fixed Attar/Perfume pair.
-- The collection grid no longer adds a fixed Perfume/Attar/Handicraft type filter. Product types are exposed through the existing backend-driven `ProductTypeFilter`, so new categories and product types remain discoverable.
+- Homepage discovery is organized around live backend categories and products, with a new-arrivals shelf and category-specific product shelves.
+- Fragrance-only discovery and gifting-first promotional sections were removed from the multi-category homepage. Fragrance-specific routes and product detail data remain available where relevant.
+- Category discovery uses neutral editorial headings and responsive category cards.
+- Desktop navigation and mega menus use a compact retail hierarchy, sentence-case labels and the existing category/product-type data.
+- Product cards use a consistent image stage, readable product names, clearer price hierarchy and restrained quick-view / quick-add actions.
+- Global typography, spacing, focus treatment and motion were refined around a white, light-gray and charcoal interface with the brand pink accent (#FF3F6C).
 
 ## Backend-driven behaviour retained
 
@@ -18,10 +20,13 @@ This refresh builds on the existing React + Vite + Tailwind implementation and k
 
 ## Backend contract gaps (not fabricated in the frontend)
 
-The current `ProductDTO` used by this frontend does not expose a brand field, rating/review aggregates, or popularity/sales metrics. Therefore brand and rating filters, and defensible Trending/Bestseller shelves, need corresponding backend fields or endpoints before they can be implemented using real data. The frontend does not synthesize those values.
+The current `ProductDTO` does not expose a brand field, rating/review aggregates, or popularity/sales metrics. Brand and rating filters, and defensible Trending/Bestseller shelves, therefore need corresponding backend fields or endpoints before they can be implemented using real data. The frontend does not synthesize those values.
+
+## Design methodology attribution
+
+This pass uses the audit and ordered design-review approach described by Unslop, created by Damir Sokolovsky: https://github.com/heydamir/unslop. See [UNSLOP-ATTRIBUTION.md](./UNSLOP-ATTRIBUTION.md). The Unslop skill is licensed under CC BY 4.0.
 
 ## Verification
 
-- TypeScript syntax parse: all 163 `.ts` / `.tsx` source files parsed with zero syntax diagnostics.
-- Focused strict TypeScript check: `src/lib/site.ts` and its market dependency passed.
-- Full `npm run build`, lint and Vitest could not be run in this workspace because the dependency install did not complete; the available `node_modules` is incomplete (`vite/client` and TypeScript package files are missing). Run `npm ci`, then `npm run build`, `npm run lint` and `npm test` in a network-enabled environment.
+- Earlier source audit parsed all 163 `.ts` / `.tsx` files with zero syntax diagnostics.
+- A full build, lint and Vitest run have not yet been executed against this branch. CI or a local network-enabled environment must run `npm ci`, `npm run build`, `npm run lint` and `npm test` before production deployment.
