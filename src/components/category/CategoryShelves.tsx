@@ -82,7 +82,7 @@ export function CategoryShelves({ categories, products }: { categories: Category
                 <div className="mb-3 flex flex-row items-end justify-between gap-4 md:mb-5">
                   <div className="min-w-0 sm:flex-1">
                     <p className="eyebrow category-accent mb-1.5 hidden sm:block">{shelf.total} {shelf.total === 1 ? "item" : "items"}</p>
-                    <h2 id={titleId} className="break-words text-[clamp(1.3rem,4.5vw,2rem)] font-medium uppercase leading-none">
+                    <h2 id={titleId} className="break-words text-[clamp(1.3rem,4.5vw,2rem)] font-semibold tracking-tight leading-none">
                       {shelf.label}
                     </h2>
                   </div>
@@ -102,7 +102,7 @@ export function CategoryShelves({ categories, products }: { categories: Category
                           href={shelf.href}
                           className="category-accent group/all flex aspect-[1/1.12] flex-col items-center justify-center gap-4 border border-current/30 text-center transition-colors duration-500 hover:border-current"
                         >
-                          <span className="px-2 font-display text-[1rem] uppercase tracking-[0.05em]">View all {shelf.label}</span>
+                          <span className="px-2 font-display text-[1rem] font-medium">View all {shelf.label}</span>
                           <ArrowRight className="h-5 w-5 transition-transform duration-500 ease-luxe group-hover/all:translate-x-1.5" strokeWidth={1.2} />
                         </Link>,
                       ]
