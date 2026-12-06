@@ -150,7 +150,7 @@ export function CollectionView({ products, tone = "dark" }: { products: Product[
         <button type="button" onClick={() => setSheet(true)} className="label flex h-11 items-center gap-2.5 lg:hidden">
           <SlidersHorizontal className="h-4 w-4" strokeWidth={1.3} /> Filter {activeChips.length > 0 && `(${activeChips.length})`}
         </button>
-        <p className={cn("hidden text-[0.8rem] lg:block", light ? "text-ivory/60" : "text-ink-muted")} aria-live="polite">
+        <p className={cn("hidden text-sm lg:block", light ? "text-ivory/60" : "text-ink-muted")} aria-live="polite">
           {results.length} {noun(results.length)}
         </p>
         <label className="flex items-center gap-3">
@@ -159,7 +159,7 @@ export function CollectionView({ products, tone = "dark" }: { products: Product[
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
             aria-label="Sort products"
-            className={cn("h-11 cursor-pointer border bg-transparent pl-3 pr-8 text-[0.8rem] outline-none", light ? "border-ivory/25 [&>option]:text-ink" : "border-espresso/20")}
+            className={cn("h-11 cursor-pointer border bg-transparent pl-3 pr-8 text-sm outline-none", light ? "border-ivory/25 [&>option]:text-ink" : "border-espresso/20")}
           >
             {sorts.map((s) => (
               <option key={s.id} value={s.id}>
@@ -199,7 +199,7 @@ export function CollectionView({ products, tone = "dark" }: { products: Product[
             <motion.ul layout aria-label="Products" className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-4 md:grid-cols-3 xl:grid-cols-4">
               <AnimatePresence mode="popLayout">
                 {results.map((p, i) => (
-                  <motion.li key={p.id} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.6, ease: EASE, delay: Math.min(i, 8) * 0.04 }}>
+                  <motion.li key={p.id} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.2, ease: EASE }}>
                     <ProductCard product={p} tone={tone} priority={i < 3} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 31vw, 47vw" />
                   </motion.li>
                 ))}
