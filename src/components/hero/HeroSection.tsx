@@ -1,4 +1,4 @@
-import { ArrowRight, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function HeroSection() {
